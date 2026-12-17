@@ -6,7 +6,7 @@ The website is the `docs/` folder, served by GitHub Pages.
 
 - `docs/engine.js` scores pages and writes the fixes. It makes no network calls.
 - `docs/reader.js` opens public pages through the Jina reader.
-- `build.js` writes the HTML pages. Run `node build.js` after changing it.
+- `build.js` writes the HTML pages. Run `node build.js` after changing it. When you change a script or the styles, raise the `?v=` number so browsers fetch the new copy.
 
 ## Opening for business
 
