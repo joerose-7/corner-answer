@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joerose-7.github.io/corner-answer/sitemap.xml
