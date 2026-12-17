@@ -1,12 +1,12 @@
 const fs=require('fs'),path=require('path');const out=path.join(__dirname,'docs');fs.mkdirSync(out,{recursive:true});
 const BASE='https://joerose-7.github.io/corner-answer/';
 /* Writes the HTML pages in docs/. The scripts and styles in docs/ are edited directly. LAUNCH: put an email address here, set OPEN to true, then run: node build.js */
-const EMAIL='',OPEN=false;
+const EMAIL='joerose.contact@gmail.com',OPEN=true,LISTED=false; /* LISTED=true lets search engines list the site */
 const book=EMAIL&&OPEN?`<a class="btn go" href="mailto:${EMAIL}">Email ${EMAIL}</a>`:`<p><b>Booking isn't open yet.</b> The free check works now.</p>`;
 const nav=[['index.html','Free check'],['compare.html','Compare shops'],['tracker.html','Track answers'],['pricing.html','Pricing'],['how-it-works.html','How it works']];
 const page=(file,title,desc,body,js,extra='')=>fs.writeFileSync(path.join(out,file),`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${desc}">${OPEN?'':'<meta name="robots" content="noindex">'}
+<title>${title}</title><meta name="description" content="${desc}">${LISTED?'':'<meta name="robots" content="noindex">'}
 <link rel="canonical" href="${BASE}${file==='index.html'?'':file}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:site_name" content="Corner Answer">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@700;800&display=swap"><link rel="stylesheet" href="app.css?v=5">${extra}</head><body>
 <nav><a class="logo" href="index.html">Corner Answer</a>${nav.map(n=>`<a href="${n[0]}"${n[0]===file?' aria-current="page"':''}>${n[1]}</a>`).join('')}</nav>
